@@ -15,6 +15,7 @@ import javax.xml.transform.TransformerException;
 
 import org.apache.commons.io.FileUtils;
 import org.uma.jmetal.solution.IntegerSolution;
+import org.uma.jmetal.solution.IntegerSolution;
 import org.w3c.dom.Element;
 
 import Optimizer.Parameter.AlgorithmParameters;
@@ -38,7 +39,7 @@ public class Tool {
 		this.Log = new String(tool.GetLog());
 		this.ErrorLog = new String(tool.GetErrorLog());
 		this.WorkingPath = new String(tool.GetWorkingPath());
-		this.Keywords = new Vector<Parameter>();
+		this.Keywords = new Vector<>();
 		this.NoWorkingPath = tool.NoWorkingPath();
 		for (int i = 0; i < tool.GetKeywords().size(); ++i) {
 
@@ -88,8 +89,8 @@ public class Tool {
 
 	public int GetLengthOfInd() {
 		int Len = GetNeededOptimizeParameters().size();
-		for (int p = 0; p < GetNeededOptimizeParameters().size(); ++p) {
-			Len += GetNeededOptimizeParameters().get(p).LengthInIndividual();
+		for (Parameter element : GetNeededOptimizeParameters()) {
+			Len += element.LengthInIndividual();
 		}
 
 		return Len;
@@ -127,7 +128,7 @@ public class Tool {
 	}
 
 	public Vector<Parameter> GetNeededOptimizeParameters() {
-		Vector<Parameter> Parameters = new Vector<Parameter>();
+		Vector<Parameter> Parameters = new Vector<>();
 		for (int i = 0; i < Keywords.size(); ++i) {
 			if (Keywords.get(i).GetOptimize())
 				Parameters.add(Keywords.get(i));
@@ -138,12 +139,14 @@ public class Tool {
 	public void SetParametersValueBasedOnOptimizationAlgorithm(IntegerSolution solution) {
 
 		int ValueIndex = GetNumberOfNeededOptimizeParameters();
+		
+
 		for (int i = 0; i < GetNumberOfNeededOptimizeParameters(); i++) {
 
-			int Used = solution.getVariableValue(i);
+			Number Used = solution.getVariableValue(i);
 			// int
 			// Value=solution.getVariableValue((GetNumberOfNeededOptimizeParameters())+i);
-			Vector<Integer> Value = new Vector<Integer>();
+			Vector<Number> Value = new Vector<>();
 			while (Value.size() < this.GetNeededOptimizeParameters().get(i).LengthInIndividual()) {
 				Value.add(solution.getVariableValue(ValueIndex));
 				ValueIndex++;
@@ -156,7 +159,7 @@ public class Tool {
 	}
 
 	public Vector<Parameter> GetUsingParameters() {
-		Vector<Parameter> Parameters = new Vector<Parameter>();
+		Vector<Parameter> Parameters = new Vector<>();
 		for (int i = 0; i < Keywords.size(); ++i) {
 			if (Keywords.get(i).IsUsed())
 				Parameters.add(Keywords.get(i));
@@ -165,7 +168,7 @@ public class Tool {
 	}
 
 	public Vector<Parameter> GetKeywordByName(String Name) {
-		Vector<Parameter> parameters = new Vector<Parameter>();
+		Vector<Parameter> parameters = new Vector<>();
 		for (int i = 0; i < Keywords.size(); ++i) {
 			if (Keywords.get(i).GetKeyword().equals(Name))
 				parameters.add(Keywords.get(i));
@@ -174,7 +177,7 @@ public class Tool {
 	}
 
 	public Vector<Parameter> GetKeywordByValue(String Val) {
-		Vector<Parameter> parameters = new Vector<Parameter>();
+		Vector<Parameter> parameters = new Vector<>();
 		for (int i = 0; i < Keywords.size(); ++i) {
 			if (Keywords.get(i).GetValue().equals(Val))
 				parameters.add(Keywords.get(i));
@@ -183,7 +186,7 @@ public class Tool {
 	}
 
 	public Vector<Parameter> GetSecondKeywordByName(String Name) {
-		Vector<Parameter> parameters = new Vector<Parameter>();
+		Vector<Parameter> parameters = new Vector<>();
 		for (int i = 0; i < Keywords.size(); ++i) {
 			if (Keywords.get(i).GetSecondKeyword() != null && Keywords.get(i).GetSecondKeyword().equals(Name))
 				parameters.add(Keywords.get(i));
@@ -193,8 +196,8 @@ public class Tool {
 
 	public int GetNumberOfNeededOptimizeParameters() {
 		int count = 0;
-		for (int i = 0; i < Keywords.size(); ++i) {
-			if (Keywords.get(i).GetOptimize())
+		for (Parameter keyword : Keywords) {
+			if (keyword.GetOptimize())
 				count++;
 		}
 		return count;
@@ -206,25 +209,25 @@ public class Tool {
 	}
 
 	public void RemoveWorkingPath() throws IOException {
-		if (new File(GetWorkingPath()).exists() && NoWorkingPath == false)
+		if (new File(GetWorkingPath()).exists() && !NoWorkingPath)
 			FileUtils.deleteDirectory(new File(GetWorkingPath()));
 	}
 
 	public void Run() throws IOException {
-		if (NoWorkingPath == false) {
-			if (new Folder().CreateFolder(GetWorkingPath()) == false) {
+		if (!NoWorkingPath) {
+			if (!new Folder().CreateFolder(GetWorkingPath())) {
 				throw new FileAlreadyExistsException(GetWorkingPath()
 						+ " folder cannot be created because the folder is exists. Remove the folder!");
 
 			}
 		}
-		if (NoWorkingPath == true) {
+		if (NoWorkingPath) {
 			SetWorkingPath("./");
 		}
-		List<String> Args = new ArrayList<String>();
+		List<String> Args = new ArrayList<>();
 		Vector<Parameter> Parameters = GetUsingParameters();
-		for (int i = 0; i < Parameters.size(); i++) {
-			Args.addAll(Parameters.get(i).ToList());
+		for (Parameter parameter : Parameters) {
+			Args.addAll(parameter.ToList());
 		}
 
 		String[] callAndArgs = new String[Args.size()];
@@ -233,6 +236,7 @@ public class Tool {
 		Process p = null;
 		try {
 			p = Runtime.getRuntime().exec(callAndArgs, null, new File(GetWorkingPath()));
+
 		} catch (IOException e) {
 
 			System.out.println("Error:" + e.getCause().getMessage());
@@ -246,7 +250,7 @@ public class Tool {
 		try (BufferedReader stdInput = new BufferedReader(new InputStreamReader(p.getInputStream()))) {
 
 			while ((st = stdInput.readLine()) != null) {
-
+				
 				if (Log.trim().length() != 0)
 					Log += "\n";
 
@@ -257,11 +261,16 @@ public class Tool {
 
 		try (BufferedReader stdError = new BufferedReader(new InputStreamReader(p.getErrorStream()))) {
 			while ((st = stdError.readLine()) != null) {
-
+				
 				ErrorLog += st + "\n";
 			}
 		}
-
+try {
+	p.waitFor();
+} catch (InterruptedException e) {
+	// TODO Auto-generated catch block
+	e.printStackTrace();
+}
 	}
 
 	public void Report(IntegerSolution solution) throws ParserConfigurationException, TransformerException {
@@ -311,6 +320,7 @@ public class Tool {
 		RootElement.appendChild(ObjElement);
 		xml.WriteDocument(xml.getDocument(), AlgorithmParameters.BestParametersReport);
 
+		if (AlgorithmParameters.BestParametersReportEncoded.length()!=0)
 		new XML().PopulationToXML(solution, AlgorithmParameters.BestParametersReportEncoded,
 				AlgorithmParameters.MaxEvaluations);// AlgorithmParameters.MaxEvaluations to set the remaining
 													// evaluations in the xml to zero

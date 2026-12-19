@@ -19,8 +19,9 @@ public class EvolutionStrategy extends Evolution {
 		// TODO Auto-generated constructor stub
 	}
 
+	@Override
 	public void init(IntegerProblem Problem) {
-		EvolutionStrategyBuilder<IntegerSolution> builder = new EvolutionStrategyBuilder<IntegerSolution>(this.Problem,
+		EvolutionStrategyBuilder<IntegerSolution> builder = new EvolutionStrategyBuilder<>(this.Problem,
 				AlgorithmParameters.Mutation, EvolutionStrategyBuilder.EvolutionStrategyVariant.ELITIST)
 						.setMaxEvaluations(AlgorithmParameters.getMaxEvaluations(algorithm))
 						.setMu(AlgorithmParameters.EvolutionStrategyMu)

@@ -23,11 +23,12 @@ public class ParallelMOCell extends Genetic {
 		// TODO Auto-generated constructor stub
 	}
 
+	@Override
 	public void init(IntegerProblem Problem) {
-		SolutionListEvaluator<IntegerSolution> evaluator = new MultithreadedSolutionListEvaluator<IntegerSolution>(
+		SolutionListEvaluator<IntegerSolution> evaluator = new MultithreadedSolutionListEvaluator<>(
 				AlgorithmParameters.numberOfCores, this.Problem);
 
-		MOCellBuilder<IntegerSolution> builder = new MOCellBuilder<IntegerSolution>(Problem,
+		MOCellBuilder<IntegerSolution> builder = new MOCellBuilder<>(Problem,
 				AlgorithmParameters.Crossover, AlgorithmParameters.Mutation)
 						.setSelectionOperator(AlgorithmParameters.Selection)
 						.setMaxEvaluations(AlgorithmParameters.getMaxEvaluations(algorithm))

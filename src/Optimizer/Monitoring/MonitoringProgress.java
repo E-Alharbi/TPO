@@ -11,15 +11,15 @@ import me.tongfei.progressbar.ProgressBar;
 
 public class MonitoringProgress {
 
-	public static HashMap<Algorithm, Integer> ProgressStatus = new HashMap<Algorithm, Integer>();
-	static HashMap<Algorithm, ProgressBar> ProgressBars = new HashMap<Algorithm, ProgressBar>();
+	public static HashMap<Algorithm, Integer> ProgressStatus = new HashMap<>();
+	static HashMap<Algorithm, ProgressBar> ProgressBars = new HashMap<>();
 	static double ProgressBarComplate = 0;
 	static boolean Start = false;
 	static Timer t = new Timer();
 
 	public synchronized static void Rest() {
-		ProgressStatus = new HashMap<Algorithm, Integer>();
-		ProgressBars = new HashMap<Algorithm, ProgressBar>();
+		ProgressStatus = new HashMap<>();
+		ProgressBars = new HashMap<>();
 		ProgressBarComplate = 0;
 		Start = false;
 		Stop();
@@ -75,7 +75,7 @@ public class MonitoringProgress {
 		 * System.out.println(AlgorithmParameters.getMaxEvaluations(algorithm));
 		 * if(ProgressStatus.get(algorithm)>=AlgorithmParameters.getMaxEvaluations(
 		 * algorithm)) Complate=false;
-		 * 
+		 *
 		 * } if(Complate) { t.cancel(); Start=false; }
 		 */
 	}

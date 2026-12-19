@@ -23,8 +23,9 @@ public class ParallelSPEA2 extends Genetic {
 		// TODO Auto-generated constructor stub
 	}
 
+	@Override
 	public void init(IntegerProblem Problem) {
-		SolutionListEvaluator<IntegerSolution> evaluator = new MultithreadedSolutionListEvaluator<IntegerSolution>(
+		SolutionListEvaluator<IntegerSolution> evaluator = new MultithreadedSolutionListEvaluator<>(
 				AlgorithmParameters.numberOfCores, this.Problem);
 
 		SPEA2Builder<IntegerSolution> builder = new SPEA2Builder<>(this.Problem, AlgorithmParameters.Crossover,

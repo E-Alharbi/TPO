@@ -10,7 +10,11 @@ import java.util.Vector;
 import javax.xml.parsers.ParserConfigurationException;
 
 import org.uma.jmetal.problem.impl.AbstractIntegerProblem;
+
 import org.uma.jmetal.solution.IntegerSolution;
+import org.uma.jmetal.solution.IntegerSolution;
+import org.uma.jmetal.solution.Solution;
+import org.uma.jmetal.solution.impl.DefaultIntegerSolution;
 import org.xml.sax.SAXException;
 
 import Optimizer.Tool.Tool;
@@ -20,9 +24,9 @@ import Optimizer.Util.Util;
 @SuppressWarnings("serial")
 public abstract class Problem extends AbstractIntegerProblem {
 	public Tool tool;
-	private Vector<IntegerSolution> Population = new Vector<IntegerSolution>();
-	private HashMap<Long, Integer> Threads = new HashMap<Long, Integer>();
-	private HashMap<String, Vector<IntegerSolution>> ResumePopulation = new HashMap<String, Vector<IntegerSolution>>();
+	private Vector<IntegerSolution> Population = new Vector<>();
+	private HashMap<Long, Integer> Threads = new HashMap<>();
+	private HashMap<String, Vector<IntegerSolution>> ResumePopulation = new HashMap<>();
 
 	public Problem(Tool tool) {
 
@@ -43,11 +47,11 @@ public abstract class Problem extends AbstractIntegerProblem {
 		int Parameter = 0;
 		for (int i = 0; i < tool.GetNumberOfNeededOptimizeParameters(); i++) {
 
-			for (int l = 0; l < tool.GetNeededOptimizeParameters().get(Parameter).LowerBound().size(); ++l)
-				lowerLimit.add(tool.GetNeededOptimizeParameters().get(Parameter).LowerBound().get(l));
+			for (Integer element : tool.GetNeededOptimizeParameters().get(Parameter).LowerBound())
+				lowerLimit.add(element);
 
-			for (int u = 0; u < tool.GetNeededOptimizeParameters().get(Parameter).UpperBound().size(); ++u)
-				upperLimit.add(tool.GetNeededOptimizeParameters().get(Parameter).UpperBound().get(u));
+			for (Integer element : tool.GetNeededOptimizeParameters().get(Parameter).UpperBound())
+				upperLimit.add(element);
 
 			++Parameter;
 
@@ -93,10 +97,11 @@ public abstract class Problem extends AbstractIntegerProblem {
 
 	@Override
 	public synchronized IntegerSolution createSolution() {
-
+		
 		String ThName = Thread.currentThread().getName();
-
+		
 		if (ResumePopulation.containsKey(ThName) && ResumePopulation.get(ThName).size() != 0) {
+			
 			return ResumePopulation.get(ThName).remove(0);
 		}
 
@@ -112,6 +117,7 @@ public abstract class Problem extends AbstractIntegerProblem {
 
 		if (index < Population.size()) {// Check if the individual is within the Population; otherwise, create a new
 										// individual.
+			
 			return Population.get(index);
 		}
 
@@ -120,8 +126,12 @@ public abstract class Problem extends AbstractIntegerProblem {
 		 * System.out.println(Thread.currentThread().getId()+" "+Population.size());
 		 * return Population.remove(0); }
 		 */
-
+		
+		
 		return super.createSolution();
+		
 	}
 
+	
+	
 }

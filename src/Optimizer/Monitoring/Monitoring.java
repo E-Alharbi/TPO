@@ -3,7 +3,9 @@ package Optimizer.Monitoring;
 import java.io.IOException;
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.ConcurrentModificationException;
 import java.util.List;
 import java.util.Timer;
 import java.util.TimerTask;
@@ -79,8 +81,10 @@ public class Monitoring {
 	}
 
 	public void MonitorStop() {
-
-		t.cancel();
+		
+		
+			t.cancel();
+		
 		// pb.close();
 	}
 
@@ -88,6 +92,7 @@ public class Monitoring {
 
 		t.scheduleAtFixedRate(new TimerTask() {
 
+			@Override
 			public void run() {
 
 				try {
@@ -117,7 +122,7 @@ public class Monitoring {
 						}
 					}
 				}
-				if (found_evaluations_var == false) {
+				if (!found_evaluations_var) {
 					System.out.println(algorithm.getName()
 							+ " can not be monitored and the algorithm run status cannot be saved. However, the algorithm is running!");
 					MonitorStop();
@@ -138,19 +143,19 @@ public class Monitoring {
 			return false;
 		boolean PopulationEvaluated = true;
 		double[] zeroarr = new double[Population.get(0).getNumberOfObjectives()];
-		for (int i = 0; i < Population.size(); ++i) {
+		for (IntegerSolution element : Population) {
 
-			if (Arrays.equals(Population.get(i).getObjectives(), zeroarr)) {
+			if (Arrays.equals(element.getObjectives(), zeroarr)) {
 				PopulationEvaluated = false;
 			}
 		}
 
-		if (PopulationEvaluated == true && evaluations == 0) {
+		if (PopulationEvaluated && evaluations == 0) {
 			// pb.setExtraMessage("The algorithm is running, but it can not be monitored.");
 
 			return false;
 		}
-		if (PopulationEvaluated == true && evaluations != 0)
+		if (PopulationEvaluated && evaluations != 0)
 			return true;
 
 		return false;
@@ -159,17 +164,29 @@ public class Monitoring {
 	public void SaveAlgorithmStatus()
 			throws IOException, IllegalAccessException, IllegalArgumentException, InvocationTargetException,
 			NoSuchMethodException, SecurityException, ParserConfigurationException, TransformerException {
-
-		new Folder().CreateFolder(AlgorithmParameters.ResumeDir);
-		List<IntegerSolution> Population = (List<IntegerSolution>) algorithm.getClass().getMethod("getPopulation", null)
-				.invoke(algorithm);
-		if (Population == null)
-			return;
-		SaveAlgorithmStatus(Population);
-
-		// new XML().PopulationToXML(Population, AlgorithmParameters.ResumeDir + "/" +
-		// AlgorithmStatusName, evaluations);
-
+		
+		try {
+			new Folder().CreateFolder(AlgorithmParameters.ResumeDir);
+			
+			List<IntegerSolution> Population = (List<IntegerSolution>) algorithm.getClass().getMethod("getPopulation", null)
+					.invoke(algorithm);
+			if (Population == null)
+				return;
+			//SaveAlgorithmStatus(Population);
+			SaveAlgorithmStatus(new ArrayList<>(Population));
+			// new XML().PopulationToXML(Population, AlgorithmParameters.ResumeDir + "/" +
+			// AlgorithmStatusName, evaluations);
+		} catch (ConcurrentModificationException e) {
+			// TODO Auto-generated catch block
+			 try {
+				Thread.sleep(10);
+			} catch (InterruptedException e1) {
+				// TODO Auto-generated catch block
+				e1.printStackTrace();
+			} // Wait a bit and retry
+		} 
+		
+		
 	}
 
 	public void SaveAlgorithmStatus(List<IntegerSolution> Population)

@@ -87,7 +87,7 @@ public class Parameter {
 
 		this.optionsset = optionsset;
 		this.Combination = Combination;
-		if (Combination == false && this.optionsset.size() > 1) {
+		if (!Combination && this.optionsset.size() > 1) {
 			System.out.println(
 					"Warring: You use mutiple item groups and you set Combination to false. Only first item group will be used and the rest will be ignored");
 		}
@@ -196,7 +196,7 @@ public class Parameter {
 	}
 
 	public List<String> ToList() {
-		List<String> ParameterInArray = new ArrayList<String>();
+		List<String> ParameterInArray = new ArrayList<>();
 
 		if (GetKeyword().length() != 0) {
 
@@ -212,7 +212,7 @@ public class Parameter {
 	}
 
 	public Vector<Integer> LowerBound() {
-		Vector<Integer> LowerBounds = new Vector<Integer>();
+		Vector<Integer> LowerBounds = new Vector<>();
 		if (GetValueType() == ValueType.Number) {
 			for (int i = 0; i < LengthInIndividual(); ++i)
 				LowerBounds.add(GetLowerLimitforNumberType());
@@ -226,7 +226,7 @@ public class Parameter {
 	}
 
 	public Vector<Integer> UpperBound() {
-		Vector<Integer> UpperBounds = new Vector<Integer>();
+		Vector<Integer> UpperBounds = new Vector<>();
 		if (GetValueType() == ValueType.Number) {
 			UpperBounds.add(GetUpperLimitforNumberType());
 			// return GetUpperLimitforNumberType();
@@ -239,13 +239,13 @@ public class Parameter {
 			UpperBounds.add(1);
 			// return 1;
 		}
-		if (GetValueType() == ValueType.SetOfOptions && this.Combination == false) {
+		if (GetValueType() == ValueType.SetOfOptions && !this.Combination) {
 			UpperBounds.add(GetSetOfOptionsType().GetByIndex(LengthInIndividual() - 1).size() - 1);
 
 			// return GetSetOfOptionsType().length-1; // last element in an array is len -1
 
 		}
-		if (GetValueType() == ValueType.SetOfOptions && this.Combination == true) {
+		if (GetValueType() == ValueType.SetOfOptions && this.Combination) {
 			for (int i = 0; i < LengthInIndividual(); ++i) {
 				UpperBounds.add(GetSetOfOptionsType().GetByIndex(i).size() - 1);
 			}
@@ -258,7 +258,7 @@ public class Parameter {
 	}
 
 	public int LengthInIndividual() {
-		if (GetValueType() == ValueType.SetOfOptions && this.Combination == true)
+		if (GetValueType() == ValueType.SetOfOptions && this.Combination)
 			return GetSetOfOptionsType().size();
 
 		return 1; // else
@@ -273,16 +273,16 @@ public class Parameter {
 				+ ", Used=" + Used + ", LowerBound()=" + LowerBound() + ", UpperBound()=" + UpperBound() + "]";
 	}
 
-	public void SetValueBasedOnOptimizationAlgorithm(int EncodedUsed, Vector<Integer> Value) {
-
-		if ((GetValueType() == ValueType.File || GetValueType() == ValueType.String) && EncodedUsed == 0) {
+	public void SetValueBasedOnOptimizationAlgorithm(Number EncodedUsed, Vector<Number> Value) {
+		
+		if ((GetValueType() == ValueType.File || GetValueType() == ValueType.String) && EncodedUsed.intValue() == 0) {
 			Used = false;
 		}
-		if ((GetValueType() == ValueType.File || GetValueType() == ValueType.String) && EncodedUsed != 0) {
+		if ((GetValueType() == ValueType.File || GetValueType() == ValueType.String) && EncodedUsed.intValue() != 0) {
 			Used = true;
 		}
 		if (GetValueType() == ValueType.Number) {
-			if (EncodedUsed == 0) {
+			if (EncodedUsed.intValue() == 0) {
 				Used = false;
 				SetValue(String.valueOf(Value.get(0)));
 			} else {
@@ -292,7 +292,7 @@ public class Parameter {
 		}
 
 		if (GetValueType() == ValueType.SetOfOptions) {
-			if (EncodedUsed == 0) {
+			if (EncodedUsed.intValue() == 0) {
 				Used = false;
 
 			} else {
@@ -300,7 +300,10 @@ public class Parameter {
 				String v = "";
 				for (int i = 0; i < Value.size(); ++i) {
 					// v+=GetSetOfOptionsType()[Value.get(i)];
-					v += GetSetOfOptionsType().GetByIndex(i).GetByIndex(Value.get(i));
+					//v += GetSetOfOptionsType().GetByIndex(i).GetByIndex(Value.get(i).intValue());
+					v += GetSetOfOptionsType().GetByIndex(i).GetByIndexStr(Value.get(i).intValue());
+
+					
 				}
 				SetValue(v);
 			}

@@ -20,8 +20,9 @@ public class SteadyStateGA extends Genetic {
 
 	}
 
+	@Override
 	public void init(IntegerProblem Problem) {
-		GeneticAlgorithmBuilder<IntegerSolution> builder = new GeneticAlgorithmBuilder<IntegerSolution>(this.Problem,
+		GeneticAlgorithmBuilder<IntegerSolution> builder = new GeneticAlgorithmBuilder<>(this.Problem,
 				AlgorithmParameters.Crossover, AlgorithmParameters.Mutation)
 						.setPopulationSize(AlgorithmParameters.PopulationSize)
 						.setMaxEvaluations(AlgorithmParameters.getMaxEvaluations(algorithm))

@@ -10,7 +10,7 @@ import Optimizer.Tool.Tool;
 public class DropWaveProblem extends Problem {
 
 	/**
-	 * 
+	 *
 	 */
 	private static final long serialVersionUID = 1L;
 

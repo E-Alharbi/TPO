@@ -21,6 +21,7 @@ import Optimizer.Parameter.Type.OptionsSet;
 import Optimizer.Problem.Problem;
 import Optimizer.Runner.MultiAlgorithmsRunnerMultiThreded;
 import Optimizer.Tool.Tool;
+import Optimizer.Util.Util;
 
 public class DropWaveExample {
 
@@ -28,37 +29,13 @@ public class DropWaveExample {
 			InvocationTargetException, ParserConfigurationException, TransformerException, NoSuchMethodException,
 			SecurityException, SAXException, IOException, InterruptedException {
 
-		Tool SE = new Tool("DropWaveExample");
-		Vector<Parameter> keywords = new Vector<Parameter>();
-		keywords.addElement(
-				new Parameter("java", "-jar", Parameter.ParameterType.Optional, Parameter.ValueType.File, false));
-		keywords.addElement(new Parameter("DROPWAVEFUNCTION.jar", "", Parameter.ParameterType.Compulsory,
-				Parameter.ValueType.File, false));
+		
 
-		OptionsSet os = new OptionsSet();
-
-		ItemGroup x1 = new ItemGroup();
-
-		for (double x = -5.12; x < 5.13; x = x + 0.01) {
-
-			x1.add(new BigDecimal(x).setScale(2, RoundingMode.CEILING).toString());
-		}
-		os.add(x1);
-		keywords.addElement(new Parameter("", "1", Parameter.ParameterType.Compulsory, Parameter.ValueType.SetOfOptions,
-				os, true, true));
-		keywords.addElement(new Parameter("", "1", Parameter.ParameterType.Compulsory, Parameter.ValueType.SetOfOptions,
-				os, true, true));
-
-		SE.SetKeywords(keywords);
-
-		AlgorithmParameters.MaxEvaluations = 500;
-		AlgorithmParameters.PopulationSize = 50;
-
-		Problem pro = new DropWaveProblem(SE);
+		Problem pro = new Util().ExmpleProblem();
 
 		ParallelNSGAII EA1 = new ParallelNSGAII(pro);
 
-		Vector<OptimizationAlgorithm> Algorithms = new Vector<OptimizationAlgorithm>();
+		Vector<OptimizationAlgorithm> Algorithms = new Vector<>();
 		Algorithms.add(EA1);
 
 		MultiAlgorithmsRunnerMultiThreded m = new MultiAlgorithmsRunnerMultiThreded(Algorithms, pro);

@@ -12,19 +12,7 @@ public class Folder {
 
 	File Folder;
 
-	public static void main(String[] args) throws IOException {
-		// System.out.println(new Folder().CreateFolder("Test"));
-		// System.out.println(new Folder().CreatePath("T/T1/T2"));
-		// System.out.println(new Folder().CreateFolderInOrderNumber("Runner", "./"));
-
-		/*
-		 * Collection<File> files= FileUtils.listFiles(new
-		 * File("/Users/emadalharbi/Desktop/ResearchProjects/TPO/Test/ResumeRun"), null,
-		 * true); for(File file : files) { System.out.println(file.getAbsolutePath());
-		 * System.out.println(file.length()); }
-		 */
-		new Folder().RemoveEmptyFiles("/Users/emadalharbi/Desktop/ResearchProjects/TPO/Test/ResumeRun");
-	}
+	
 
 	public void RemoveEmptyFolder(String dir) {
 		if (new File(dir).listFiles().length == 0)
@@ -67,7 +55,7 @@ public class Folder {
 
 			File F = new File(Name);
 
-			if (F.mkdir() == true) {
+			if (F.mkdir()) {
 				Folder = F;
 				return true;
 			} else {

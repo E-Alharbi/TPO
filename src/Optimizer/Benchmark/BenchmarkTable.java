@@ -16,7 +16,7 @@ public class BenchmarkTable {
 		String table = "";
 		// Path to R script test functions
 		File[] RScripts = new File("RscriptTestFunctions").listFiles();
-		LinkedHashMap<String, String> scriptsnames = new LinkedHashMap<String, String>();
+		LinkedHashMap<String, String> scriptsnames = new LinkedHashMap<>();
 		for (File script : RScripts) {
 			if (script.getName().endsWith(".r"))
 				scriptsnames.put(script.getName(), script.getAbsolutePath());

@@ -493,7 +493,8 @@ If you want to save a log file produced by the tool that you want to optimise, `
 ```
 
 ## 7. Resume running
-    TPO saves intermediate results in 'Checkpoints'. You can rerun it if it stops, and TPO will resume at the last saved checkpoint.  
+
+TPO saves intermediate results in 'Checkpoints'. You can rerun it if it stops, and TPO will resume at the last saved checkpoint.  
 
 ## 8. Monitoring search algorithm progress
 TPO visualizes the progress of search algorithms by showing a progress bar for each iteration. For example, if you set 'AlgorithmParameters.MaxEvaluations = 500' and AlgorithmParameters.PopulationSize = 50, TPO will run 10 iterations and show a progress bar for each iteration.  

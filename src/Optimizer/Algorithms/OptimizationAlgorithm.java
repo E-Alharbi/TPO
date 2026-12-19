@@ -14,6 +14,7 @@ import javax.xml.transform.TransformerException;
 import org.apache.commons.lang3.ClassUtils;
 import org.uma.jmetal.algorithm.Algorithm;
 import org.uma.jmetal.problem.IntegerProblem;
+import org.uma.jmetal.problem.IntegerProblem;
 import org.uma.jmetal.solution.IntegerSolution;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
@@ -52,11 +53,13 @@ public abstract class OptimizationAlgorithm {
 	public void init(IntegerProblem Problem) {
 
 	}
+	public void init(IntegerProblem Problem,String AlgorithmName) {
 
+	}
 	public OptimizationAlgorithm() {
 
 	}
-
+	
 	public List<IntegerSolution> Run() throws ParserConfigurationException, TransformerException,
 			IllegalAccessException, IllegalArgumentException, InvocationTargetException {
 
@@ -75,32 +78,39 @@ public abstract class OptimizationAlgorithm {
 		}
 		if (AlgorithmParameters.getMaxEvaluations(algorithm) != 0) {
 
+			if(AlgorithmParameters.iterative) {
 			if (monitor == null)
 				monitor = new Monitoring(algorithm, Problem, algorithm.getDescription());
+			
 			monitor.monitor();
-
+			}
+			
 			new Executor(algorithm).execute();
-
+			
+			
 			ConfigurationReprot();// Save it after the Algorithm runs because saving it before the run is
 									// completed cause an error with CoralReefs.
 
 			if (algorithm.getResult() instanceof java.util.List) // in case of multi objectives algorithms
 				population = (List<IntegerSolution>) algorithm.getResult();
 			else {
-				population = new ArrayList<IntegerSolution>();
+				population = new ArrayList<>();
 				population.add((IntegerSolution) algorithm.getResult());
 			}
-
+			if(AlgorithmParameters.iterative) {
 			try {
-				TimeUnit.SECONDS.sleep(1); // Sometimes, the progress bar stops before completing 100% because the
-											// algorithm finishes running before the timer updates the progress bar. So,
+			//	TimeUnit.SECONDS.sleep(1); // Sometimes, the progress bar stops before completing 100% because the
+				TimeUnit.MILLISECONDS.sleep(50);							// algorithm finishes running before the timer updates the progress bar. So,
 											// We
 											// delay for 1 second to allow for the progress bar to get updated.
 			} catch (InterruptedException e) {
 				// TODO Auto-generated catch block
 				e.printStackTrace();
 			}
+			
+			
 			monitor.MonitorStop();
+			}
 			// monitor=null;
 		}
 

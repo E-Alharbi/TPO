@@ -25,10 +25,10 @@ public class AlgorithmParameters {
 	public static double DistributionIndex = 20;
 	public static double MutationProbability = 0.2;
 	public static CrossoverOperator<IntegerSolution> Crossover = new IntegerSBXCrossover(CrossoverProbability,
-			DistributionIndex);;
+			DistributionIndex);
 	public static MutationOperator<IntegerSolution> Mutation = new IntegerPolynomialMutation(MutationProbability,
 			DistributionIndex);
-	public static SelectionOperator<List<IntegerSolution>, IntegerSolution> Selection = new BinaryTournamentSelection<IntegerSolution>();
+	public static SelectionOperator<List<IntegerSolution>, IntegerSolution> Selection = new BinaryTournamentSelection<>();
 	public static int CoralReefsM = 10;
 	public static int CoralReefsN = 10;
 	public static double CoralReefsRho = 0.6;
@@ -37,8 +37,8 @@ public class AlgorithmParameters {
 	public static double CoralReefsFa = 0.1;
 	public static double CoralReefsPd = 0.1;
 	public static int CoralReefsttemptsToSettle = 3;
-	public static int MaxEvaluations = 40000;
-	public static HashMap<String, Integer> ResumeMaxEvaluations = new HashMap<String, Integer>();
+	public static int MaxEvaluations = 40000;// DO NOT CHANGE VAR NAME
+	public static HashMap<String, Integer> ResumeMaxEvaluations = new HashMap<>();
 
 	public static int EvolutionStrategyMu = 1;
 	public static int EvolutionStrategyLambda = 10;
@@ -56,11 +56,20 @@ public class AlgorithmParameters {
 	public static String BaseIterationFolder = "iteration_";
 	public static String CheckpointsDir = "./Checkpoints";
 
+	public static String LLMGeneratedPackage="Optimizer.Algorithms.LLMGenerated";
+	public static String LLMGeneratedClassDir="";
+	public static boolean iterative=true;
+	public static Vector<IntegerSolution> Population = new Vector<>();
+	public static String JNIPath="";
+	public static Vector<Integer> PopulationSaveIndex=new Vector<Integer>();
+	public static Vector<IntegerSolution> MultipleRunPopulation = new Vector<>();
+	public static int RunNo=-1;// Count number of runs
 	/*
 	 * public static int getMaxEvaluations(OptimizationAlgorithm Algorithm) {
 	 * System.out.println(Algorithm.getClass().getSimpleName()); return
 	 * getMaxEvaluations(Algorithm.getClass().getSimpleName()); }
 	 */
+	
 	public static int getMaxEvaluations(Algorithm Algorithm) {
 
 		if (Algorithm == null)
@@ -76,7 +85,11 @@ public class AlgorithmParameters {
 			return ResumeMaxEvaluations.get(Algorithm);
 		} else {
 			// setMaxEvaluations(Algorithm, MaxEvaluations);
+			
 			setMaxEvaluations(Algorithm, PopulationSize * 2);
+		
+	
+			
 			// PopulationSize
 			return ResumeMaxEvaluations.get(Algorithm);
 		}

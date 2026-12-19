@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Map;
 import java.util.Vector;
 import java.util.concurrent.TimeUnit;
 
@@ -24,6 +25,7 @@ import org.uma.jmetal.problem.IntegerProblem;
 import org.uma.jmetal.solution.IntegerSolution;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
+import org.w3c.dom.NamedNodeMap;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 //import org.xml.sax.SAXException;
@@ -88,17 +90,27 @@ public class XML {
 			boolean SetEvaluations) throws ParserConfigurationException, IOException, IllegalAccessException,
 			IllegalArgumentException, InvocationTargetException, NoSuchMethodException, SecurityException {
 		// File AlgorithmStatusFile = new File(FileName);
-		Vector<IntegerSolution> Population = new Vector<IntegerSolution>();
+		Vector<IntegerSolution> Population = new Vector<>();
 
+//System.out.println("XMLToPopulation "+AlgorithmStatusFile);
 		Document doc = ParseXML(AlgorithmStatusFile);
-
+		//System.out.println("doc.getChildNodes().item(0).getChildNodes().getLength() "+doc.getChildNodes().item(0).getChildNodes().getLength());
 		NodeList list = doc.getChildNodes().item(0).getChildNodes();
 		for (int i = 0; i < list.getLength(); ++i) {
-
+		
 			if (list.item(i).getNodeName().equals("Individual")) {
 				NodeList Variables = list.item(i).getChildNodes().item(1).getChildNodes();
-
+				NamedNodeMap att =list.item(i).getAttributes();
+				
 				IntegerSolution sol = Problem.createSolution();
+				if (att.getLength()!=0) {
+					
+					for (int attn=0; attn<att.getLength();++attn) {
+				
+						sol.setAttribute(att.item(attn).getNodeName(), att.item(attn).getNodeValue());
+					}
+				}
+				//System.out.println("sol xml "+sol);
 				int Index = 0;
 				for (int v = 0; v < Variables.getLength(); ++v) {
 					Node var = Variables.item(v);
@@ -107,7 +119,7 @@ public class XML {
 						Index++;
 					}
 				}
-
+				
 				NodeList Objectives = list.item(i).getChildNodes().item(3).getChildNodes();
 
 				Index = 0;
@@ -119,8 +131,24 @@ public class XML {
 						sol.setObjective(Index, Double.valueOf(obj.getTextContent()));
 					}
 				}
-
 				Population.add(sol);
+				/*
+				NodeList Attributes = list.item(i).getChildNodes().item(5).getChildNodes();
+
+				if(list.item(i).getChildNodes().item(5).hasChildNodes()) {
+					for (int o = 0; o < Attributes.getLength(); o=o+2) {
+						Node attkey = Attributes.item(o);
+						Node attvalue = Attributes.item(o+1);
+						System.out.println(attkey.getTextContent());
+						System.out.println(attvalue.getTextContent());
+						if (attkey.getTextContent().trim().length() != 0)
+						sol.setAttribute(attkey.getTextContent(), attvalue.getTextContent());
+						
+					}
+				}
+				System.out.println("sol "+sol.toString());
+				Population.add(sol);
+				*/
 			}
 
 		}
@@ -129,12 +157,13 @@ public class XML {
 			AlgorithmParameters.setMaxEvaluations(AlgorithmStatusFile.getName(),
 					Integer.valueOf(doc.getElementsByTagName("RemainingEvaluations").item(0).getTextContent()));
 
+		//System.out.println("Population "+Population.size());
 		return Population;
 	}
 
 	public synchronized void PopulationToXML(IntegerSolution solution, String FileName, int Evaluations)
 			throws ParserConfigurationException, TransformerException {
-		List<IntegerSolution> Population = new Vector<IntegerSolution>();
+		List<IntegerSolution> Population = new Vector<>();
 		Population.add(solution);
 		PopulationToXML(Population, FileName, Evaluations);
 	}
@@ -147,29 +176,55 @@ public class XML {
 
 		Element rootElement = xml.getDocument().createElement("Population");
 		xml.getDocument().appendChild(rootElement);
-		for (int i = 0; i < Population.size(); ++i) {
+		for (IntegerSolution element : Population) {
 
 			Element individual = xml.getDocument().createElement("Individual");
+			if (element.getAttributes().keySet().size()>0) {
+				for (Object key :  element.getAttributes().keySet()) {
+					individual.setAttribute((String)key, (String)element.getAttribute(key));
+				}
+			}
 			Element Variables = xml.getDocument().createElement("Variables");
-
-			for (int v = 0; v < Population.get(i).getVariables().size(); ++v) {
+			
+			
+			for (Number element2 : element.getVariables()) {
 				Element var = xml.getDocument().createElement("Variable");
-				var.setTextContent(Population.get(i).getVariables().get(v).toString());
+				var.setTextContent(element2.toString());
 				Variables.appendChild(var);
 			}
 			individual.appendChild(Variables);
-
+			
+			
 			Element Objectives = xml.getDocument().createElement("Objectives");
-			for (int o = 0; o < Population.get(i).getObjectives().length; ++o) {
+			for (int o = 0; o < element.getObjectives().length; ++o) {
 				Element Obj = xml.getDocument().createElement("Objective");
 
-				Obj.setTextContent(new BigDecimal(Population.get(i).getObjectives()[o]).toPlainString()); // BigDecimal
+				Obj.setTextContent(new BigDecimal(element.getObjectives()[o]).toPlainString()); // BigDecimal
 																											// to avoid
 																											// scientific
 																											// notation
 				Objectives.appendChild(Obj);
 			}
 			individual.appendChild(Objectives);
+			
+			/*
+			Element Attributes = xml.getDocument().createElement("Attributes");
+			
+			for (Object element2 : element.getAttributes().keySet()) {
+				if(element.getAttribute(element2)!=null) {
+				Element var1 = xml.getDocument().createElement("AttributeName");
+				Element var2 = xml.getDocument().createElement("AttributeValue");
+				//var.setAttribute(element2.toString(), element.getAttribute(element2).toString());
+				
+				var1.setTextContent(element2.toString());
+				Attributes.appendChild(var1);
+				var2.setTextContent(element.getAttribute(element2).toString());
+				Attributes.appendChild(var2);
+				}
+			}
+			individual.appendChild(Attributes);
+			*/
+			
 			rootElement.appendChild(individual);
 		}
 
@@ -249,21 +304,24 @@ public class XML {
 			doc = db.parse(xml);
 		} catch (SAXException e) {
 
-			e.printStackTrace();
+			//e.printStackTrace();
 
 			try {
 				TimeUnit.SECONDS.sleep(1);
 			} catch (InterruptedException e1) {
 				// TODO Auto-generated catch block
-				e1.printStackTrace();
+				//e1.printStackTrace();
 			}
 			count_call++;
+
+			System.out.println(xml.getAbsolutePath()+" (File being used by another process. We will try again ...) ");
 			return ParseXML(xml);
 		} catch (IOException e) {
 
 			e.printStackTrace();
 
 		}
+
 		return doc;
 	}
 }

@@ -4,14 +4,14 @@ import java.util.Vector;
 
 public class OptionsSet {
 
-	Vector<ItemGroup> options = new Vector<ItemGroup>();
+	Vector<ItemGroup> options = new Vector<>();
 
 	public OptionsSet(Vector<ItemGroup> options) {
 		this.options = options;
 	}
 
 	public OptionsSet(OptionsSet os) {
-		this.options = new Vector<ItemGroup>(os.options);
+		this.options = new Vector<>(os.options);
 	}
 
 	public OptionsSet() {

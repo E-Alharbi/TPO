@@ -17,13 +17,15 @@ public class Executor extends org.uma.jmetal.util.AlgorithmRunner.Executor {
 
 		Thread thread = new Thread(algorithm);
 		thread.setName(algorithm.getName());
+		
 		thread.start();
 		try {
 			thread.join();
 		} catch (InterruptedException e) {
+			System.out.println("Executor: "+e);
 			throw new JMetalException("Error in thread.join()", e);
 		}
-
+		
 		return null;
 	}
 }

@@ -25,7 +25,7 @@ public class Output {
 	public Vector<File> SerachForFileByName(String Name) {
 		System.out.println("Tool working dir output " + tool.GetWorkingPath());
 		File[] Dir = new File(tool.GetWorkingPath()).listFiles();
-		Vector<File> files = new Vector<File>();
+		Vector<File> files = new Vector<>();
 		for (File file : Dir) {
 			if (file.getName().equals(Name))
 

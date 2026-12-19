@@ -24,7 +24,7 @@ public class PropertiesReader {
 
 	// From https://www.mkyong.com/java/java-properties-file-examples/
 	public HashMap<String, String> Read(String FilePath) {
-		HashMap<String, String> PropertiesValues = new HashMap<String, String>();
+		HashMap<String, String> PropertiesValues = new HashMap<>();
 		Properties prop = new Properties();
 		InputStream input = null;
 

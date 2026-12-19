@@ -19,8 +19,9 @@ public class RandomSearch extends OptimizationAlgorithm {
 
 	}
 
+	@Override
 	public void init(IntegerProblem Problem) {
-		RandomSearchBuilder<IntegerSolution> builder = new RandomSearchBuilder<IntegerSolution>(this.Problem)
+		RandomSearchBuilder<IntegerSolution> builder = new RandomSearchBuilder<>(this.Problem)
 				.setMaxEvaluations(AlgorithmParameters.getMaxEvaluations(algorithm));
 
 		algorithm = builder.build();

@@ -23,6 +23,7 @@ public abstract class Genetic extends OptimizationAlgorithm {
 		super();
 	}
 
+	@Override
 	public void ConfigurationReprot() throws ParserConfigurationException, TransformerException, IllegalAccessException,
 			IllegalArgumentException, InvocationTargetException {
 		AbstractGeneticAlgorithm GAB = (AbstractGeneticAlgorithm) algorithm;

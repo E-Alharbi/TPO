@@ -22,8 +22,9 @@ public class ParallelNSGAIII extends Genetic {
 
 	}
 
+	@Override
 	public void init(IntegerProblem Problem) {
-		SolutionListEvaluator<IntegerSolution> evaluator = new MultithreadedSolutionListEvaluator<IntegerSolution>(
+		SolutionListEvaluator<IntegerSolution> evaluator = new MultithreadedSolutionListEvaluator<>(
 				AlgorithmParameters.numberOfCores, this.Problem);
 
 		NSGAIIIBuilder<IntegerSolution> builder = new NSGAIIIBuilder<>(this.Problem)

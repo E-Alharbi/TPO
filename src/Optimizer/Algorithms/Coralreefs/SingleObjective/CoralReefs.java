@@ -30,8 +30,9 @@ public class CoralReefs extends OptimizationAlgorithm {
 		// TODO Auto-generated constructor stub
 	}
 
+	@Override
 	public void init(IntegerProblem Problem) {
-		algorithm = new CoralReefsOptimizationBuilder<IntegerSolution>(Problem, AlgorithmParameters.Selection,
+		algorithm = new CoralReefsOptimizationBuilder<>(Problem, AlgorithmParameters.Selection,
 				AlgorithmParameters.Crossover, AlgorithmParameters.Mutation).setM(AlgorithmParameters.CoralReefsM)
 						.setN(AlgorithmParameters.CoralReefsN).setRho(AlgorithmParameters.CoralReefsRho)
 						.setFbs(AlgorithmParameters.CoralReefsFbs).setFbr(AlgorithmParameters.CoralReefsFbr)
@@ -51,7 +52,7 @@ public class CoralReefs extends OptimizationAlgorithm {
 		Algorithm<List<IntegerSolution>> algorithm;
 		IntegerProblem problem = this.Problem;
 
-		algorithm = new CoralReefsOptimizationBuilder<IntegerSolution>(problem, AlgorithmParameters.Selection,
+		algorithm = new CoralReefsOptimizationBuilder<>(problem, AlgorithmParameters.Selection,
 				AlgorithmParameters.Crossover, AlgorithmParameters.Mutation).setM(AlgorithmParameters.CoralReefsM)
 						.setN(AlgorithmParameters.CoralReefsN).setRho(AlgorithmParameters.CoralReefsRho)
 						.setFbs(AlgorithmParameters.CoralReefsFbs).setFbr(AlgorithmParameters.CoralReefsFbr)
@@ -75,6 +76,7 @@ public class CoralReefs extends OptimizationAlgorithm {
 		return population;
 	}
 
+	@Override
 	public void ConfigurationReprot() throws ParserConfigurationException, TransformerException, IllegalAccessException,
 			IllegalArgumentException, InvocationTargetException {
 		CoralReefsOptimization GAB = (CoralReefsOptimization) this.algorithm;

@@ -18,12 +18,13 @@ public class ParallelNSGAII extends Genetic {
 
 	}
 
+	@Override
 	public void init(IntegerProblem Problem) {
 
-		SolutionListEvaluator<IntegerSolution> evaluator = new MultithreadedSolutionListEvaluator<IntegerSolution>(
+		SolutionListEvaluator<IntegerSolution> evaluator = new MultithreadedSolutionListEvaluator<>(
 				AlgorithmParameters.numberOfCores, this.Problem);
 
-		NSGAIIBuilder<IntegerSolution> builder = new NSGAIIBuilder<IntegerSolution>(this.Problem,
+		NSGAIIBuilder<IntegerSolution> builder = new NSGAIIBuilder<>(this.Problem,
 				AlgorithmParameters.Crossover, AlgorithmParameters.Mutation, AlgorithmParameters.PopulationSize)
 						.setSelectionOperator(AlgorithmParameters.Selection)
 						.setMaxEvaluations(AlgorithmParameters.getMaxEvaluations(algorithm))

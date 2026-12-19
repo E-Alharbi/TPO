@@ -23,7 +23,7 @@ public class SimpleProblem extends Problem {
 		 * //System.out.print(solution.getVariableValue(i)+" ");
 		 * tool.GetNeededOptimizeParameters().get(i).
 		 * SetValueBasedOnOptimizationAlgorithm(value);
-		 * 
+		 *
 		 * }
 		 */
 		/*
@@ -33,7 +33,7 @@ public class SimpleProblem extends Problem {
 		 * MultithreadedRunner(tools, "SimpleProblem"); try { MP.Run(); } catch
 		 * (FileAlreadyExistsException | InterruptedException e1) { // TODO
 		 * Auto-generated catch block e1.printStackTrace(); }
-		 * 
+		 *
 		 * solution.setObjective(0, Integer.parseInt(tools.get(0).GetLog().trim()));
 		 * tool.ClearLog();
 		 */

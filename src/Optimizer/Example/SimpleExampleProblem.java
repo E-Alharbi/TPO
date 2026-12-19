@@ -16,7 +16,7 @@ public class SimpleExampleProblem extends Problem {
 	}
 
 	/**
-	 * 
+	 *
 	 */
 	private static final long serialVersionUID = 1L;
 

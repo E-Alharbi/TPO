@@ -20,9 +20,10 @@ public class PAES extends Evolution {
 		// TODO Auto-generated constructor stub
 	}
 
+	@Override
 	public void init(IntegerProblem Problem) {
 
-		PAESBuilder<IntegerSolution> builder = new PAESBuilder<IntegerSolution>(this.Problem)
+		PAESBuilder<IntegerSolution> builder = new PAESBuilder<>(this.Problem)
 				.setMutationOperator(AlgorithmParameters.Mutation)
 				.setMaxEvaluations(AlgorithmParameters.getMaxEvaluations(algorithm))
 				.setArchiveSize(AlgorithmParameters.archiveSize).setBiSections(AlgorithmParameters.BiSections);

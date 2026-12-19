@@ -1,12 +1,14 @@
 package Optimizer.Algorithms.Genetic.SingleObjective;
 
+
 import org.uma.jmetal.algorithm.singleobjective.geneticalgorithm.GeneticAlgorithmBuilder;
 import org.uma.jmetal.problem.IntegerProblem;
 import org.uma.jmetal.solution.IntegerSolution;
 
+import Optimizer.Algorithms.OptimizationAlgorithm;
 import Optimizer.Parameter.AlgorithmParameters;
 
-public class GA extends Genetic {
+public class GA extends OptimizationAlgorithm {
 
 	public GA(IntegerProblem Problem) {
 		super(Problem);
@@ -20,6 +22,7 @@ public class GA extends Genetic {
 
 	}
 
+	@Override
 	public void init(IntegerProblem Problem) {
 
 		GeneticAlgorithmBuilder<IntegerSolution> builder = new GeneticAlgorithmBuilder<>(this.Problem,

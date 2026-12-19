@@ -8,7 +8,6 @@ import java.lang.reflect.Modifier;
 import java.lang.reflect.Parameter;
 import java.util.Arrays;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.Set;
 
 import org.reflections.Reflections;
@@ -39,22 +38,22 @@ public class PropertiesSetter {
 
 			if (key.equals("Algorithm")) {
 
-				if (SetAlgorithm(value) == false)
+				if (!SetAlgorithm(value))
 					System.out.println(value + " not recognised");
 			}
 			if (key.equals("Crossover")) {
 
-				if (SetCrossover(value, PropertiesValues) == false)
+				if (!SetCrossover(value, PropertiesValues))
 					System.out.println("Unable to set crossover");
 			}
 			if (key.equals("Mutation")) {
 
-				if (SetMutation(value, PropertiesValues) == false)
+				if (!SetMutation(value, PropertiesValues))
 					System.out.println("Unable to set mutation" + SetMutation(value, PropertiesValues));
 			}
 			System.out.println(key + " " + value);
 			if (key.equals("Selection")) {
-				if (SetSelection(value) == false)
+				if (!SetSelection(value))
 					System.out.println("Unable to set selection");
 			}
 		}
@@ -70,12 +69,8 @@ public class PropertiesSetter {
 		// .getSubTypesOf(Optimizer.Algorithms.OptimizationAlgorithm.class);
 		Set<Class<? extends OptimizationAlgorithm>> modules = AlgorithmsList();
 		System.out.println("AlgorithmsList(): " + AlgorithmsList().size());
-		for (Iterator<Class<? extends OptimizationAlgorithm>> it = modules.iterator(); it.hasNext();) {
-			Class<? extends OptimizationAlgorithm> f = it.next();
-			// System.out.println("SimpleName "+f.getSimpleName());
-			// System.out.println(Modifier.isAbstract( f.getModifiers() ));
-
-			if (value.equals(f.getSimpleName()) && Modifier.isAbstract(f.getModifiers()) == false) {// not an abstract
+		for (Class<? extends OptimizationAlgorithm> f : modules) {
+			if (value.equals(f.getSimpleName()) && !Modifier.isAbstract(f.getModifiers())) {// not an abstract
 																									// class
 				AlgorithmParameters.algorithm = f.newInstance();
 
@@ -130,9 +125,8 @@ public class PropertiesSetter {
 
 		Reflections reflections = new Reflections("org.uma.jmetal.operator.impl.crossover");
 		Set<Class<? extends CrossoverOperator>> allClasses = reflections.getSubTypesOf(CrossoverOperator.class);
-		for (Iterator<Class<? extends CrossoverOperator>> it = allClasses.iterator(); it.hasNext();) {
+		for (Class<? extends CrossoverOperator> operator : allClasses) {
 			CrossoverOperator<IntegerSolution> cc;
-			Class<? extends CrossoverOperator> operator = it.next();
 			if (value.contains(operator.getSimpleName())) {
 				if (operator.getGenericInterfaces()[0].getTypeName().contains("IntegerSolution")
 						|| operator.getGenericInterfaces()[0].getTypeName().contains("PermutationSolution")) {
@@ -167,9 +161,8 @@ public class PropertiesSetter {
 
 		Reflections reflections = new Reflections("org.uma.jmetal.operator.impl.mutation");
 		Set<Class<? extends MutationOperator>> allClasses = reflections.getSubTypesOf(MutationOperator.class);
-		for (Iterator<Class<? extends MutationOperator>> it = allClasses.iterator(); it.hasNext();) {
+		for (Class<? extends MutationOperator> operator : allClasses) {
 			MutationOperator<IntegerSolution> cc;
-			Class<? extends MutationOperator> operator = it.next();
 			if (value.contains(operator.getSimpleName())) {
 				if (operator.getGenericInterfaces()[0].getTypeName().contains("IntegerSolution")
 						|| operator.getGenericInterfaces()[0].getTypeName().contains("PermutationSolution")) {
@@ -194,7 +187,7 @@ public class PropertiesSetter {
 							if (!P.getParameterizedType().toString().equals("double"))
 								IsConstructorParametersDouble = false;
 						}
-						if (con.getParameterCount() == NumberOfSetter && IsConstructorParametersDouble == true)
+						if (con.getParameterCount() == NumberOfSetter && IsConstructorParametersDouble)
 							AlgorithmParameters.Mutation = (MutationOperator<IntegerSolution>) con
 									.newInstance(ConstructorParameters);
 					}
@@ -234,9 +227,8 @@ public class PropertiesSetter {
 	boolean SetSelection(String value) throws InstantiationException, IllegalAccessException {
 		Reflections reflections = new Reflections("org.uma.jmetal.operator.impl.selection");
 		Set<Class<? extends SelectionOperator>> allClasses = reflections.getSubTypesOf(SelectionOperator.class);
-		for (Iterator<Class<? extends SelectionOperator>> it = allClasses.iterator(); it.hasNext();) {
+		for (Class<? extends SelectionOperator> operator : allClasses) {
 			MutationOperator<IntegerSolution> cc;
-			Class<? extends SelectionOperator> operator = it.next();
 			if (value.contains(operator.getSimpleName())) {
 				Constructor<?>[] Constructors = operator.getConstructors();
 				for (Constructor<?> con : Constructors) {

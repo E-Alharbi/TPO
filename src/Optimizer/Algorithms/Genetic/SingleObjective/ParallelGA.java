@@ -20,14 +20,15 @@ public class ParallelGA extends Genetic {
 
 	}
 
+	@Override
 	public void init(IntegerProblem Problem) {
 
-		GeneticAlgorithmBuilder<IntegerSolution> builder = new GeneticAlgorithmBuilder<IntegerSolution>(this.Problem,
+		GeneticAlgorithmBuilder<IntegerSolution> builder = new GeneticAlgorithmBuilder<>(this.Problem,
 				AlgorithmParameters.Crossover, AlgorithmParameters.Mutation)
 						.setPopulationSize(AlgorithmParameters.PopulationSize)
 						.setMaxEvaluations(AlgorithmParameters.getMaxEvaluations(algorithm))
 						.setSelectionOperator(AlgorithmParameters.Selection)
-						.setSolutionListEvaluator(new MultithreadedSolutionListEvaluator<IntegerSolution>(
+						.setSolutionListEvaluator(new MultithreadedSolutionListEvaluator<>(
 								AlgorithmParameters.numberOfCores, this.Problem));
 
 		super.algorithm = builder.build();

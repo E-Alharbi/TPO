@@ -22,12 +22,13 @@ public class SMSEMOA extends Genetic {
 		// TODO Auto-generated constructor stub
 	}
 
+	@Override
 	public void init(IntegerProblem Problem) {
 
 		Hypervolume<IntegerSolution> hypervolume;
 		hypervolume = new PISAHypervolume<>();
 		hypervolume.setOffset(AlgorithmParameters.hypervolume);
-		SMSEMOABuilder<IntegerSolution> builder = new SMSEMOABuilder<IntegerSolution>(this.Problem,
+		SMSEMOABuilder<IntegerSolution> builder = new SMSEMOABuilder<>(this.Problem,
 				AlgorithmParameters.Crossover, AlgorithmParameters.Mutation)
 						.setSelectionOperator(AlgorithmParameters.Selection)
 						.setMaxEvaluations(AlgorithmParameters.getMaxEvaluations(algorithm))
